@@ -1,0 +1,36 @@
+[tools]
+swiftformat = "0.64.7"
+swiftlint = "0.65.1"
+xcbeautify = "3.2.1"
+shfmt = "3.14.1"
+shellcheck = "0.11.0"
+jactionlint = "2.7.0"
+tombi = "1.11.3"
+hk = "2.15.0"
+pkl = "0.33.1"
+"pipx:bump-my-version" = "1.8.4"
+
+[tasks.bootstrap]
+description = "Setup the developer environment"
+run = ["mise install", "hk install --mise"]
+
+[tasks.fix]
+description = "Run every formatter and apply fixes with hk (usage: mise run fix [--step <step>])"
+run = "hk fix --all"
+
+[tasks.check]
+description = "Run every linter with hk (usage: mise run check [--step <step>])"
+run = "hk check --all"
+
+[tasks.breaking-changes]
+description = "Check for API breaking changes against a git revision, defaulting to the latest final release (usage: mise run breaking-changes [<treeish>])"
+usage = 'arg "[treeish]" help="The baseline revision to compare against"'
+run = 'swift package diagnose-api-breaking-changes "${usage_treeish:-$(git tag --list --sort=-version:refname | grep -E -m 1 "^[0-9]+\.[0-9]+\.[0-9]+$")}"'
+
+[tasks.build]
+description = "Build the library"
+run = "swift build"
+
+[tasks.test]
+description = "Run the tests"
+run = "swift test"
